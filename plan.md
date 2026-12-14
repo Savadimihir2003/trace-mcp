@@ -1,8 +1,8 @@
 # Trace — Engineering Incident Context MCP
 
 **Project:** Trace  
-**Folder:** `E:\sift`  
-**Status:** Planning (v1.0.0 target)  
+**Folder:** `E:\sift-MCP`  
+**Status:** Phase 1 complete — MCP server verified (v1.0.0 target)  
 **License:** MIT (intended for GitHub open-source release)  
 **Author:** You (internal build)
 
@@ -180,10 +180,14 @@ The engineer reverts v2.4.1 in 2 minutes instead of spending 15 minutes context-
 
 ---
 
-## 8. Folder Structure (`E:\sift`)
+## 8. Folder Structure (`E:\sift-MCP`)
+
+> Note: the import package is `trace_mcp` (not `trace`) because Python's stdlib
+> already ships a `trace` module. The brand and CLI name remain `Trace` /
+> `trace-mcp`.
 
 ```
-E:\sift\
+E:\sift-MCP\
 ├── plan.md                      # This document (approval gate)
 ├── README.md                    # Project overview, install, usage
 ├── LICENSE                      # MIT
@@ -195,7 +199,7 @@ E:\sift\
 ├── mcp-server/                  # Python FastMCP server
 │   ├── pyproject.toml           # deps: fastmcp, pydantic, sqlite3, mypy, ruff, pytest
 │   ├── src/
-│   │   ├── trace/
+│   │   ├── trace_mcp/
 │   │   │   ├── __init__.py
 │   │   │   ├── server.py        # MCP server entrypoint, tool definitions
 │   │   │   ├── tools.py         # get_incident_context + supporting tools
@@ -271,7 +275,7 @@ testpaths = ["tests"]
 mypy . --strict
 ruff check .
 ruff format --check .
-pytest -v --tb=short --cov=trace --cov-report=term-missing
+pytest -v --tb=short --cov=trace_mcp --cov-report=term-missing
 ```
 
 **Anti-patterns banned:** bare `except:`, shadowing builtins (`list`, `id`, `type`), missing type annotations, dicts for structured data (use Pydantic/dataclasses).
